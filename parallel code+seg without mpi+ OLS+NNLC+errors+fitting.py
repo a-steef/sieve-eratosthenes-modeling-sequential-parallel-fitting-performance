@@ -174,7 +174,6 @@ for name, coeffs, pred in [
     r2 = r2_score(t_par, pred)
     rmse = np.sqrt(mean_squared_error(t_par, pred))
     mae = mean_absolute_error(t_par, pred)
-    mape = np.mean(np.abs((t_par - pred) / t_par)) * 100
     print(f"\n{name}:")
     print(f"  a = {coeffs[0]:.6e}")
     print(f"  b = {coeffs[1]:.6e}")
@@ -184,7 +183,6 @@ for name, coeffs, pred in [
     print(f"  R² = {r2:.5f}")
     print(f"  RMSE = {rmse:.6f} s")
     print(f"  MAE = {mae:.6f} s")
-    print(f"  MAPE = {mape:.2f}%")
 
 # ============================================================
 # 3. G_seg (Segmentation Gain)
