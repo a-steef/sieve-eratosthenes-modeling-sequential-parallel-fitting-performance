@@ -1,0 +1,72 @@
+ClearAll["Global`*"]
+
+
+nValues = {1*10^8, 5*10^8, 1*10^9, 3*10^9, 8*10^9};
+pValues = {2, 4, 8, 12};
+
+
+GparData = {
+  {{2, 2.3282}, {4, 3.4929}, {8, 3.8551}, {12, 3.1854}},     (* n = 10^8 *)
+  {{2, 2.3610}, {4, 3.7640}, {8, 4.1417}, {12, 3.9099}},     (* n = 5×10^8 *)
+  {{2, 2.5116}, {4, 4.0210}, {8, 4.4994}, {12, 4.3532}},     (* n = 10^9 *)
+  {{2, 2.4699}, {4, 3.3512}, {8, 4.3474}, {12, 4.2949}},     (* n = 3×10^9 *)
+  {{2, 2.3626}, {4, 2.7183}, {8, 4.5276}, {12, 4.5094}}      (* n = 8×10^9 *)
+};
+
+
+EffData = Table[
+  {GparData[[i, j, 1]], GparData[[i, j, 2]] / GparData[[i, j, 1]]},
+  {i, 5}, {j, 4}
+];
+
+
+(* Figure 5:  *)
+
+figures5 = Table[
+  Module[{nVal = nValues[[i]], realPts, gMax},
+    realPts = GparData[[i]];
+    gMax = Max[realPts[[All, 2]]] * 1.15;
+    
+    ListPlot[realPts,
+      PlotStyle -> {Red, PointSize[0.025]},
+      AxesLabel -> {"p", "G_par (measured)"},
+      PlotLabel -> Style["n = " <> ToString[ScientificForm[nVal]], Bold, 14],
+      ImageSize -> 350,
+      GridLines -> Automatic,
+      GridLinesStyle -> Directive[LightGray, Dashed],
+      PlotRange -> {{1.5, 12.5}, {0, gMax}},
+      AspectRatio -> 0.7
+    ]
+  ],
+  {i, 5}
+];
+
+GraphicsRow[figures5, ImageSize -> 1600, Spacings -> 10]
+Export["Figure5_5panels_Measured.png", GraphicsRow[figures5, ImageSize -> 1600, Spacings -> 10]]
+
+(* Figure 6:  *)
+
+figures6 = Table[
+  Module[{nVal = nValues[[i]], realPts, eMax},
+    realPts = EffData[[i]];
+    eMax = Max[Max[realPts[[All, 2]]], 1] * 1.15;
+    
+    Show[
+      ListPlot[realPts,
+        PlotStyle -> {Red, PointSize[0.025]},
+        AxesLabel -> {"p", "Efficiency (measured)"},
+        PlotLabel -> Style["n = " <> ToString[ScientificForm[nVal]], Bold, 14],
+        ImageSize -> 350,
+        GridLines -> Automatic,
+        GridLinesStyle -> Directive[LightGray, Dashed],
+        PlotRange -> {{1.5, 12.5}, {0, eMax}},
+        AspectRatio -> 0.7
+      ],
+      Plot[1, {p, 1.5, 12.5}, PlotStyle -> {Black, Dashed, Thick}]
+    ]
+  ],
+  {i, 5}
+];
+
+GraphicsRow[figures6, ImageSize -> 1600, Spacings -> 10]
+Export["Figure6_5panels_Measured.png", GraphicsRow[figures6, ImageSize -> 1600, Spacings -> 10]]
